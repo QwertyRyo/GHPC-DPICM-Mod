@@ -87,7 +87,7 @@ namespace GHPC_DPICM_Mod
             if (!marshaller.LiveRoundPools.TryGetValue(visual_type, out pool)) return;
             if (pool.Count > 0) return;
 
-            LiveRound new_round = marshaller.newRoundOfType(visual_type);
+            LiveRound new_round = marshaller.NewRoundOfType(visual_type);
             if (new_round != null)
             {
                 pool.Push(new_round);
@@ -390,7 +390,6 @@ namespace GHPC_DPICM_Mod
         }
     }
 
-    // Swap in DPICM only for the duration of each shot
     [HarmonyPatch(typeof(ArtilleryBattery), "DoSingleShot")]
     public static class DPICMSingleShotPatch
     {
